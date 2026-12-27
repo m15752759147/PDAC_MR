@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Multi-cohort cis-eQTL Mendelian randomization and locus attribution prioritize candidate effector genes at pancreatic ductal adenocarcinoma susceptibility loci (analysis code and derived results)"
+version: 1.0.0
+date-released: "2026-12-27"
+# After minting your Zenodo DOI, add: doi: "10.5281/zenodo.XXXXXXX"
+# authors:
+#   - family-names: "FamilyName"
+#     given-names: "GivenName"
+repository-code: "https://github.com/m15752759147/PDAC_MR"

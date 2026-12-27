@@ -1,0 +1,310 @@
+================================================================================
+PDAC_MR —— 胰腺导管腺癌多队列 cis-eQTL 孟德尔随机化与位点归因项目
+本地复现说明（2026-12-26 单文件整合版：全部 R 代码整合于 PDAC_MR_pipeline.R）
+================================================================================
+
+重要提示（阅读顺序建议）
+--------------------------------------------------------------------------------
+本项目在 2026-12-26 接受了独立数据/代码/复现审计，修复了若干会改变数值结论的程序缺陷
+（最重要的是：coloc 输入改用无偏全 P SNP；21 号脚本修复 1000G LD 矩阵等位基因方向错误；
+07 取消跨基因按 SNP 去重与外部 beta 错配；12 号 Cox 分类协变量规范因子编码）。
+因此，审计后的中文论文 MANUSCRIPT_ZH、同步修正后的英文论文 MANUSCRIPT.md 以及审计报告
+AUDIT_REPORT 中的数值，与早期版本存在差异（尤其原 FinnGen coloc.susie PP.H4=0.69–0.72
+系 LD 方向伪影，修正后不成立；CLPTM1L 校正 Cox P=0.058）。请以当前正式结果表和
+MANUSCRIPT_ZH.md / MANUSCRIPT.md 为准。详细证据见 AUDIT_REPORT.md 和 results/audit_evidence/。
+
+一、目录结构
+--------------------------------------------------------------------------------
+PDAC_MR/
+  PDAC_MR_pipeline.R          【唯一 R 脚本】整合全部 R 分析与出图代码、全局配置与共享函数，
+                              并按原 27 步（STEP 00/26–26/26）顺序调度 R 代码与 Python 辅助脚本；
+                              跨平台直接 Rscript 运行或在 RStudio 中 Source，不再需要 run_all.bat / run_all.sh
+  RUN_INSTRUCTIONS.txt        本说明
+  r_packages.txt              R 依赖包清单
+  scripts/                    仅保留 Python 辅助脚本（全部 R 代码已并入 PDAC_MR_pipeline.R）
+    download_data.py          官方原始数据下载器（断点续传、字节数核对；--core / --all / --only）
+    verify_data.py            原始数据字节数 + gzip CRC 完整性核验（--full 全量流式解压至 EOF）
+    fetch_pqtl_instruments.py 抓取 Sun2018 pQTL 工具变量（PDAC_MR_pipeline.R STEP 01 自动按需调用）
+    fetch_onek1k_instruments.py 构建 OneK1K 细胞类型工具表（PDAC_MR_pipeline.R STEP 02 自动按需调用）
+    extract_eqtlgen_regions.py / extract_clptm1l_eqtlgen.py  eQTLGen 全量文件区域提取（R 段内 system2 调用）
+    16_gtex_pancreas_all_fetch.py  HTTP Range 提取 GTEx 5p15.33 区域（STEP 19 按需调用）
+    final_tables.py           由 results/tables/ 直接生成中英文正文表 1–表 5 Markdown
+    package_delivery.py       打包两个交付 ZIP（PDAC_MR_pipeline.R 随包提供，archive/ 不入包）
+  archive/                    归档目录（不作交付依据；含旧脚本、旧日志与临时脚本，仅备查）
+  data/raw/                   公开原始数据（可通过 download_data.py 重新下载）
+  data/raw/onek1k/            OneK1K 5 个细胞类型的 .cc.tsv.gz 文件（注意：精细定位过滤子集）
+  data/processed/             小型中间缓存（随包附带，可从原始数据重建）
+  results/tables/             正式结果表
+  results/audit_evidence/     审计关键证据（历史核验快照说明见该目录 README.md）
+  results/figures/            正式图件（每张含 PNG 300 dpi、PDF 矢量与 TIFF）
+  results/Supplementary_Tables_S2-S14.xlsx  补充表 S2–S14 多工作表文件
+  MANUSCRIPT_ZH.md            中文定稿全文 Markdown
+  MANUSCRIPT_ZH_定稿插图版.docx / MANUSCRIPT_ZH_定稿红字修订版.docx   中文插图定稿与红字留痕版
+  MANUSCRIPT.md / MANUSCRIPT.docx           英文同步定稿
+  AUDIT_REPORT.md / .docx     中文数据真实性、可复现性与代码问题审计报告
+  STROBE_MR_checklist.md      STROBE-MR 核对表（补充表 S1）
+
+二、环境要求与依赖安装
+--------------------------------------------------------------------------------
+1. R >= 4.4（本机实测 R 4.4.1；部分包在 R 4.4.2/4.4.3 下编译运行正常）。
+   直接调用 Rscript 或 RStudio 运行单一脚本 PDAC_MR_pipeline.R：
+     Windows CMD:  E:\R-4.4.1\bin\Rscript.exe PDAC_MR_pipeline.R
+     Git Bash:     /e/R-4.4.1/bin/Rscript.exe PDAC_MR_pipeline.R
+     RStudio:      打开 PDAC_MR_pipeline.R 点击 Source（自动定位项目根目录，不依赖当前工作目录）。
+2. Python >= 3.9（标准库即可运行 download_data.py、verify_data.py、extract_* 脚本；
+   不需要 pysam / tabix 命令行）。Windows 下若命令为 python3 可自行指定 PYTHON 环境变量。
+3. R 包安装（r_packages.txt 列出全部必需包）：
+   install.packages(c("data.table","dplyr","tidyr","ggplot2","ggrepel","patchwork",
+     "TwoSampleMR","coloc","susieR","Matrix","metafor","survival","survminer","GSVA",
+     "estimate","openxlsx","Rsamtools","GenomicRanges","IRanges"))
+   # 若 estimate 在 CRAN 当前版本列表中暂缺，可从 CRAN Archive 安装 estimate_1.0.13.tar.gz
+4. 硬件建议：内存 >= 16 GB（08/10/21 处理 LD 矩阵建议 32 GB 更稳妥）；磁盘空闲 >= 25 GB
+   （解压交付包 + 解压中间文本约需 18 GB）；解压路径避免中文与空格（如 D:\PDAC_MR）。
+
+三、原始数据下载与完整性核验（强烈建议首次运行前执行）
+--------------------------------------------------------------------------------
+1. 下载核心原始数据（eQTLGen 全量 3.88 GB、FDR 子集 322 MB、AF 240 MB、FinnGen PDAC 802 MB、
+   MVP 1.09 GB、PanGenEU 21.6 MB、TCGA 表达与临床）：
+     python scripts/download_data.py --core
+   附加下载 OneK1K 5 个 .cc 文件与 GTEx 胰腺全量索引信息（--all）：
+     python scripts/download_data.py --all
+2. 完整性核验：
+     python scripts/verify_data.py          # 字节数全核 + <400 MB gz 全量 CRC（约 2 分钟）
+     python scripts/verify_data.py --full   # 额外对 802 MB / 1.09 GB / 3.88 GB 大文件流式解压到 EOF 验 CRC
+   核验报告输出至 results/tables/data_integrity_report.tsv。
+
+经 HTTP HEAD 实测（2026-12-26）的官方下载地址与精确字节数：
+  1) FinnGen R12 PDAC (C3_PANCREAS_ADENO_DUCTAL_EXALLC, 1,130 cases / 378,749 controls, GRCh38)
+     https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_C3_PANCREAS_ADENO_DUCTAL_EXALLC.gz
+     Content-Length = 802,040,381 字节
+     保存为 data/raw/finngen_R12_C3_PANCREAS_ADENO_DUCTAL_EXALLC.gz
+     内部复制参考 C3_PANCREAS_EXALLC（3,139 / 378,749）：Content-Length = 810,871,731（仅远程 tabix 查询，无需下载）
+  2) eQTLGen 全量 all-P 文件（127,341,798 行，GRCh37）
+     https://download.gcc.rug.nl/downloads/eqtlgen/cis-eqtl/2019-12-11-cis-eQTLsFDR-ProbeLevel-CohortInfoRemoved-BonferroniAdded.txt.gz
+     Content-Length = 3,880,187,026 字节
+     注意：官方域名 download.eqtlgen.org 实测返回 502，必须用格罗宁根大学镜像 download.gcc.rug.nl。
+  3) eQTLGen FDR<0.05 显著子集（16,923 基因；仅用于 01 发现扫描和 gene_positions 构建，绝不用于 coloc）
+     https://download.gcc.rug.nl/downloads/eqtlgen/cis-eqtl/2019-12-11-cis-eQTLsFDR0.05-ProbeLevel-CohortInfoRemoved-BonferroniAdded.txt.gz
+     Content-Length = 322,775,879 字节 → 本地保存名 data/raw/eqtlgen_cis_eqtls.txt.gz
+  4) eQTLGen 等位基因频率文件（AlleleB_all 为 AssessedAllele 频率，非 MAF）
+     https://download.gcc.rug.nl/downloads/eqtlgen/cis-eqtl/2018-07-18_SNP_AF_for_AlleleB_combined_allele_counts_and_MAF_pos_added.txt.gz
+     Content-Length = 240,045,342 字节 → 本地保存名 data/raw/eqtlgen_snp_af.txt.gz
+  5) MVP pancreatic cancer（GCST90475570；GWAS Catalog 表型登记为 "Pancreatic cancer"/PheCode 157，非严格病理 PDAC）
+     https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90475001-GCST90476000/GCST90475570/harmonised/GCST90475570.h.tsv.gz
+     Content-Length = 1,090,245,048 字节 → 本地保存名 GCST90475570_MVP_pancreatic.h.tsv.gz
+     1,880 EUR cases / 448,753 EUR controls；PMID 39024449；GRCh38 harmonised；
+     注意 standard_error 列为 NA，代码用 log(odds_ratio) 与 (ln CI_upper - ln CI_lower)/3.92 推 SE。
+  6) PanGenEU discovery（GCST90011858；表型 "Pancreatic cancer"；1,317 cases / 1,616 controls；PMID 33517887）
+     https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90011001-GCST90012000/GCST90011858/harmonised/GCST90011858.h.tsv.gz
+     Content-Length = 21,616,851 字节 → 本地保存名 GCST90011858_PanGenEU_pancreatic.h.tsv.gz
+     （GCST90011857 为其子集，不纳入分析；PanGenEU 的 replication 样本不在该文件内）
+  7) TCGA-PAAD UCSC Xena（HTTP chunked 编码，HEAD Content-Length=0，本地实测字节 10,065,329 与 215,446）
+     https://tcga.xenahubs.net/download/TCGA.PAAD.sampleMap/HiSeqV2.gz
+     https://tcga.xenahubs.net/download/TCGA.PAAD.sampleMap/PAAD_clinicalMatrix
+  8) GTEx v8 胰腺 eQTL Catalogue QTD000266（n=208；GRCh38）
+     https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000015/QTD000266/QTD000266.all.tsv.gz
+     Content-Length = 2,906,926,368 字节。无需下载全文件：16a 脚本通过 HTTP Range 只抓取 5p15.33 区域（约 6–10 MB）。
+  9) OneK1K（eQTL Catalogue 研究 QTS000038；PMID 35389779）
+     5 个文件 QTD000606_B_intermediate / QTD000607_B_memory / QTD000609_CD14_Mono /
+     QTD000614_CD4_TEM / QTD000625_Treg 的 .cc.tsv.gz（donor 数分别为 618 / 726 / 560 / 782 / 745）。
+     重要限制：官方 release notes 说明 .cc 文件是“仅保留精细定位可信集最强关联变异”的过滤后汇总统计
+     （本地实测每个文件仅 309–408 个基因、约 3% 行 P<5e-8），不是全量无偏 cis-eQTL 汇总统计（.all 才是）。
+     因此 03 的 1,056 个检验（0 个 FDR<0.05，最小 q=0.154，细胞类型名义富集 Fisher P 均 >=0.289）
+     只能作为探索性参考，不能据此推断细胞类型特异性因果效应或富集。CLPTM1L 不在这些 .cc 文件的工具中。
+ 10) 1000 Genomes phase 3 EUR LD（n=503，GRCh37）
+     https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/ALL.chr5.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz
+     11/13/15/21 按需通过远程 tabix/Rsamtools 抓取局部区域并缓存 RDS 至 data/processed/。
+ 11) Sun 2018 SomaScan pQTL（PMID 29875488；3,301 EUR；SomaScan）
+     来源为 GWAS Catalog v2 API curated top associations（非全量 pQTL 汇总统计），
+     由 fetch_pqtl_instruments.py 自动抓取（strict cis ±1 Mb，排除 ABO/APOE/MHC）。
+
+四、一键运行与步骤清单（27 步，全部整合于单一 R 文件 PDAC_MR_pipeline.R）
+--------------------------------------------------------------------------------
+方式一（推荐）：在 RStudio 中打开项目根目录的 PDAC_MR_pipeline.R，直接点击 Source。
+方式二（跨平台命令行，在项目根目录 PDAC_MR/ 下执行）：
+  Windows / Linux / macOS 统一：  Rscript PDAC_MR_pipeline.R
+  （若 Rscript 不在 PATH，Windows 用 "E:\R-4.4.1\bin\Rscript.exe" PDAC_MR_pipeline.R，或指定完整安装路径）
+仅运行部分步骤（例如只重绘图 1–4 并重建补充表）：
+  Rscript PDAC_MR_pipeline.R 23 24 25 26
+  或设置环境变量 PDAC_MR_STEPS="23-26" 后运行。
+仅列出步骤不执行（Dry-run）：设置环境变量 PDAC_MR_DRY_RUN=1 后运行。
+
+单文件内部结构说明：
+- 文件开头为项目根目录自动定位（支持 PDAC_MR_ROOT 环境变量、命令行 --file=、RStudio Source 路径与向上搜索），
+  自动 setwd 至项目根目录并设置 PYTHON 解释器命令（默认 Windows=python、其他=python3，可用 PYTHON 环境变量覆盖）。
+- 随后内联原 config.R 全局路径/阈值/辅助函数与 export_pub_figure.R 导出函数（含自动复制 PDF 到 results/ 根目录）。
+- 下面依次排列 STEP 00–26：R 分析代码原样内联在 run_r_step(..., fun = function() { ... }) 闭包中（局部变量隔离、
+  固定每步独立随机种子），Python 步骤由 run_py_step() 调用 scripts/ 下对应脚本。原 scripts/config_lite.R、
+  ivw_utils.R 与出图脚本中的 source() 已全部内联，整合后的正式脚本不再依赖任何外部 .R 文件。
+- 每步 stdout 同时输出到控制台与 logs/ 下对应日志文件（文件名与原 run_all 完全一致）。
+
+27 个步骤顺序（与 PDAC_MR_pipeline.R 内 [STEP xx/26] 完全对应，编号 00–26；下方历史 .R 文件名用于指代对应内联段落）：
+  【对应关系速查】STEP 03=原 01_eqtl_mr.R；STEP 04=build_pos38.R；STEP 05=02_pqtl_mr.R；STEP 06=03_celltype_mr.R；
+  STEP 07=07_replication_meta.R；STEP 08=08_coloc_fg.R；STEP 09=10_coloc_mvp.R；STEP 10=04_mediation_mvmr.R；
+  STEP 11=05_phe_mr.R；STEP 12=06_prognosis.R；STEP 13=09_report.R；STEP 14=11_sensitivity_steiger.R（内联 ivw_utils.R）；
+  STEP 15=12_clptm1l_tumor_immune.R；STEP 16=13_16q23_ld_cond.R；STEP 17=14_gtex_pancreas.R；STEP 18=15_5p1533_ld_cond.R；
+  STEP 20=16_gtex_pancreas_full_region.R；STEP 21=21_coloc_clean.R；STEP 22=22_tert_and_purity.R；
+  STEP 23–25=三个正式出图段落；STEP 26=补充表 Excel 段落（原 build_supplementary_xlsx.R）。STEP 00/01/02/19 调用 Python 脚本。
+  原分散 .R 文件与 run_all.bat / run_all.sh 已备份至 archive/pre_single_r_20261226/（仅备查，不随 ZIP 分发）。
+  STEP 00  verify_data.py：强制核对原始数据字节数与小文件 CRC（不通过即停止）
+  STEP 01  fetch_pqtl_instruments.py：若 pqtl_sun2018_instruments.tsv 缺失则在线抓取（需网络）
+  STEP 02  fetch_onek1k_instruments.py：若存在 OneK1K .cc 文件则构建 sc_eqtl_onek1k.tsv
+           （若 gene_positions.tsv 缺失，同时从 eQTLGen FDR 文件自动构建 16,923 基因坐标表）
+  STEP 03  01_eqtl_mr.R：eQTLGen 全血 lead cis-eQTL（P<5e-8）对 FinnGen PDAC 的 Wald-ratio MR；
+           发现阈值实为 P<5e-8（15,740 个基因有工具 → 14,714 个可测，858 个名义 P<0.05，FDR<0.05 为 0）。
+           内部复制为 FinnGen C3_PANCREAS_EXALLC（3,139 例，包含 1,130 例 PDAC，非独立队列）：
+           对 P<0.001 的前 15 个基因单位远程 tabix 查询（需网络；失败时该步报错终止，需联网重跑 01）。
+  STEP 04  build_pos38.R：由 FinnGen GRCh38 坐标构建 SNP -> pos38 查找表 snp_pos38.tsv。
+  STEP 05  02_pqtl_mr.R：Sun2018 严格 cis-pQTL MR（可选，网络失败仅警告跳过）。
+  STEP 06  03_celltype_mr.R：OneK1K 5 细胞类型 cis-MR（若 sc_eqtl_onek1k.tsv 存在；已修复 NA 索引 bug）。
+  STEP 07  07_replication_meta.R：按基因工具单位（不按 SNP 跨基因去重）固定效应 IV meta +
+           DerSimonian-Laird 随机效应 meta、Q/I²、BH FDR、外部 Wald 等位基因方向对齐与回文 EAF 过滤。
+           输出 07_eqtl_meta.tsv（14,714 单位）与 07_pqtl_meta.tsv。
+  STEP 08  08_coloc_fg.R：从 candidate_genes（07 top40 + GRCh38 pos38）出发，调用
+           extract_eqtlgen_regions.py 从 3.88 GB 官方全量文件提取候选基因窗口内全部 P 值 SNP
+           （约 260,256 行，扫描 127M 行约 2–4 分钟），与 FinnGen 区域数据合并后在 ±100 kb 窗口内
+           运行无偏 coloc.abf。离线优先读取 data/processed/finngen_R12_PDAC.rds（由 01 生成），
+           缺失时回退远程 tabix。
+  STEP 09  10_coloc_mvp.R：MVP 无偏 ±100 kb coloc.abf（top 25 基因；首次构建紧凑窗口缓存
+           data/processed/mvp_coloc_regions_win.tsv，扫描 1.09 GB MVP 约 1 分钟，随后秒级完成）。
+           本步末尾另在相同对齐 SNP 集上对 FinnGen top 40 与 MVP top 25 做 p12 先验敏感性分析
+           （p12 = 1e-6、5e-6、1e-5、5e-5，p1 = p2 = 1e-4），自动校验主先验与 08/10 表一致（误差 <1e-12），
+           输出 results/tables/10_coloc_prior_sensitivity.tsv（260 行；额外耗时约 1.5 分钟，需读取 FinnGen 本地 RDS）。
+  STEP 10  04_mediation_mvmr.R：Step-1 暴露→中介 MR（10 基因 × 6 个 FinnGen 中介，远程 tabix，
+           输出 BH 校正列 q_XM；不做 Step-2 中介→结局推断；网络失败非致命）。
+  STEP 11  05_phe_mr.R：10 基因 × 29 个 FinnGen 终点 Phe-MR 扫描（290 检验，远程 tabix，非致命）。
+  STEP 12  06_prognosis.R：TCGA-PAAD 单因素 Cox 与 KM 曲线（输入 TCGA 本地文件；读取更新后的 08 表）。
+  STEP 13  09_report.R：生成 09_master_candidates.tsv 与共定位柱状图 09_coloc_PPH4.png。
+  STEP 14  11_sensitivity_steiger.R：1000G EUR LD 剪枝多工具敏感性（strict P<5e-8, r2=0.01, 250 kb；
+           relaxed r2=0.10, 100 kb；extended P=1e-5, r2=0.01, 100 kb）+ Steiger + Egger/WM/SM/LOO。
+           IVW 固定效应与 DL 随机效应由 PDAC_MR_pipeline.R 内置 IVW 函数显式计算（不采用 TwoSampleMR::mr_ivw
+           默认的乘性随机效应 SE 充当固定效应 SE）；LOO 亦基于固定效应 IVW。
+  STEP 15  12_clptm1l_tumor_immune.R：TCGA 表达差异、临床病理、规范因子 Cox（报告 fit$n 样本量）
+           及 16 个 ssGSEA 基因集 + Immune/Stromal score 免疫浸润相关。
+  STEP 16  13_16q23_ld_cond.R：16q23.1 LD 与以 CTRB2 rs72802365 条件化的 MR/coloc。
+  STEP 17  14_gtex_pancreas.R：GTEx 胰腺 cis-eQTL 可信集验证。
+  STEP 18  15_5p1533_ld_cond.R：5p15.33 对称条件化 MR（rs2736098 / rs401681）。
+  STEP 19  16a GTEx 胰腺全区域提取：若缓存 gtex_pancreas_QTD000266_all_5p1533.tsv 不存在，
+           用 HTTP Range 从 2.9 GB 文件仅抓取 chr5:1.10–1.65 Mb（注意 --start-byte 2179800000 是按
+           bgzip 块压缩字节偏移估算的查找起点，脚本内自行处理边界定位；若网络不可用且已有随包缓存则跳过）。
+  STEP 20  16b 16_gtex_pancreas_full_region.R：GTEx 胰腺全区域 cis-eQTL × PDAC coloc 与 MR。
+  STEP 21  21_coloc_clean.R：LD 方向修正版 SuSiE + coloc.abf + coloc.susie（5p15.33 密集 SNP 集）。
+           若 eqtlgen_CLPTM1L_full.tsv 缺失，自动调用 extract_clptm1l_eqtlgen.py 从官方 3.88 GB
+           全量文件提取 CLPTM1L 全部 10,331 行；若 finngen_5p1533_window.tsv 缺失，自动从
+           finngen_R12_PDAC.rds 构建；1000G_vcf_5p1533.rds 与 mvp_5p1533_region.tsv 由 STEP 18 的
+           15 号脚本在缺失时生成（需网络）。中间 RDS 写入 data/processed/21_cache/。
+           注意：11、12、21 号分析脚本不再内联调用出图脚本，图形统一由 STEP 23–25 顺序生成。
+  STEP 22  22_tert_and_purity.R：TERT 5 个 FDR<0.05 弱工具 cis-MR（22_tert_cis_eqtls.tsv、
+           22_tert_cis_mr.tsv）、ESTIMATE 肿瘤纯度余弦转换与 17 个免疫/基质特征纯度偏 Spearman 相关
+           （22_estimate_scores.tsv、22_CLPTM1L_purity_correlations.tsv、
+           22_immune_partial_correlation.tsv），以及 CLPTM1L 中位数分组 Cox 与 log-rank 检验
+           （22_CLPTM1L_group_cox.tsv）。需本地 finngen_R12_PDAC.rds 与 MVP 原始 gz。
+  STEP 23  make_composite_figures.R：生成图 1 与图 4（含 17.4 cm 宽 PNG 300 dpi、矢量 PDF、TIFF）。
+  STEP 24  make_figure2_forest.R：生成图 2 四行森林图（每行 FinnGen/MVP 共享横轴，含 IVW fixed、
+           IVW DL random、MR-Egger、Weighted median、LOO IVW range 五个 y 层，无 NA 空行）。
+  STEP 25  make_figure3_composite.R：生成图 3 A/B/C 原生矢量组合图（B 为未校正 ssGSEA Spearman 相关（纯度偏相关结果见正文表 4C），C 为分组
+           KM 曲线及风险表；分组 HR 与 log-rank P 分开标注）。
+  STEP 26  build_supplementary_xlsx.R 生成 results/Supplementary_Tables_S2-S14.xlsx（42 个工作表：Index + 41 个数据表，
+           映射说明见正文补充材料表）；随后打印 09_master_candidates.tsv 前 4 行核对。
+
+预计耗时：本地有缓存与全部原始文件时约 40–70 分钟（08 的全量扫描、11 的首次 LD 抓取与 22 的 MVP
+全文件读取占大头）。所有脚本路径均相对项目根目录解析，支持解压到任意目录。
+
+五、审计后核心数值速查（与正式结果表一一对应）
+--------------------------------------------------------------------------------
+1) 发现：15,740 基因具有 P<5e-8 全血 lead cis-eQTL，14,714 可测；FinnGen 发现队列 FDR<0.05 = 0。
+2) 跨队列 meta（FinnGen + MVP，部分加 PanGenEU；14,714 个基因单位）：
+   - MVP 覆盖 13,809/14,714 单位；PanGenEU 覆盖 1,423/14,714（9.7%）；n_cohorts 分布 1:889、2:12,418、3:1,407。
+   - BH FDR q<0.05 恰好 4 个基因（4 个均 n_cohorts=2，即 FinnGen+MVP）：
+     BCAR1 (rs28595463): b_meta=0.898, P=4.46e-10, q=6.56e-6；RE P=0.0649，I²=88.3%
+     CLPTM1L (rs13170453): b_meta=2.001, P=4.14e-7, q=0.00305；RE P=2.82e-6, q_re=0.0415，I²=14.4%（唯一随机效应 FDR 也显著）
+     CFDP1 (rs7201989): b_meta=0.339, P=1.63e-6, q=0.00798；RE P=0.00159，I²=51.8%
+     FAM120A (rs564): b_meta=1.458, P=3.08e-6, q=0.01134；RE P=0.00123，I²=53.7%
+3) 无偏全 P SNP coloc（±100 kb GRCh38 锚点，p1=p2=1e-4, p12=1e-5）：
+   - CLPTM1L: FinnGen PP.H4=0.150 (PP.H3=0.846, n=679) / MVP PP.H4=0.706 (n=640)
+   - FAM120A: FinnGen PP.H4=0.890 (n=754) / MVP PP.H4=0.287 (n=773)
+   - CFDP1: FinnGen PP.H4=0.105 (PP.H1=0.834, n=803) / MVP PP.H4=0.043 (PP.H3=0.957, n=844)
+   - BCAR1: FinnGen PP.H4=0.059 (n=948) / MVP PP.H4=0.855 (n=966)
+   - p12 先验敏感性（10_coloc_prior_sensitivity.tsv，S5_coloc_prior_sens）：四档 p12 下均无候选同时达到两队列 PP.H4>0.8；
+     CLPTM1L FinnGen PP.H4=0.017/0.081/0.150/0.469，MVP=0.194/0.545/0.706/0.923；FAM120A FinnGen=0.446/0.801/0.890/0.976。
+4) 5p15.33 密集 SNP 集与多信号精细定位（21 号修正 LD 方向后）：
+   - 对齐 SNP：FinnGen 220、MVP 229；coloc.abf FinnGen PP.H4=0.159 (PP.H3=0.837) / MVP PP.H4=0.722。
+   - FinnGen PDAC GWAS 在 L=1/3/5/10 均只有 1 个可信集（L=5 时 21 SNP，lead rs31490）；
+     coloc.susie 三对 PP.H4 = 0.0099 / 0.0010 / 0.1503 —— 不再支持 FinnGen 多信号共定位。
+   - MVP GWAS 最大 |Z|≈3.3，SuSiE 在 L=1–10 均为 0 个可信集，MVP coloc.susie 无法运行。
+5) TCGA-PAAD（每 SD 表达）：
+   - CLPTM1L 未校正 Cox n=177 HR=0.756 (0.611–0.937) P=0.0104（06 表 q_cox=0.026）；
+     stage+grade+age 全校正 n=175 HR=0.791 (0.620–1.008) P=0.0583；stage+age n=175 HR=0.784 P=0.0358；
+     KM log-rank P=0.276。
+   - FAM120A 未校正 n=177 HR=1.397 (1.145–1.705) P=0.0010（q_cox=0.0033）；全校正 n=175 HR=1.308
+     (1.046–1.635) P=0.0185。
+6) 中介 Step-1（04）：60 检验中 12 个 P<0.05、9 个 BH q<0.05；Phe-MR（05）：290 检验中 4 个 P<5e-8、
+   16 个 q<0.05（其中 4 个为胰腺终点、12 个为非胰腺终点，含 FAM120A–抑郁 q=0.0057 与 FAM120A–慢性胰腺炎 q=0.0116）。
+
+六、注意事项
+--------------------------------------------------------------------------------
+1. 公开 PDAC 总生存期 GWAS 完整汇总统计不可得，本课题采用「发病 GWAS 因果 MR + TCGA-PAAD 组织预后」
+   两层证据结构；发病因果效应与肿瘤内表达预后方向不可混为同一因果链。
+2. 基因组版本：eQTLGen / 1000G / Sun2018 为 GRCh37；FinnGen R12 / GTEx Catalogue / OneK1K 及
+   harmonised MVP、PanGenEU 坐标为 GRCh38（MVP 按 rsid 对齐，其 base_pair_location 为 GRCh38）。
+3. 表型定义差异：FinnGen 发现结局是严格病理 PDAC（腺癌和导管癌）；MVP 与 PanGenEU 在 GWAS Catalog
+   登记的性状为 "Pancreatic cancer"（MVP PheCode 157）。正文已如实标注。
+4. 若磁盘空间不足，可删除 data/processed/finngen_R12_PDAC.rds（1.1 GB），01 会从原始 gz 自动重建。
+================================================================================
+
+
+【2026-12-26 早些时候本地端到端 22 步全流程实跑终检结论（历史快照说明）】
+- 已在本机用本地原始数据将修正后流程完整跑通 22 步（EXIT=0，输出 [DONE] Canonical pipeline finished.），核心数字与论文 100% 对齐。
+- 终检中额外修复了 3 个缺陷并纳入代码：
+  (1) 01_eqtl_mr.R 先导 SNP 排序恢复稳定 order(pval)（不可写 order(pval, SNP)：eQTLGen P<1e-308 下溢后 SNP 字母序会选错最强工具）；
+  (2) 11_sensitivity_steiger.R 补 library(ggplot2)（否则画图报错硬中断后续步骤）并加 set.seed(20261226)（消除中位数法 bootstrap SE 随机波动）；
+  (3) verify_data.py 将可选 OneK1K 文件改为“存在即校验、缺失不阻断核心流程”（严格全检可加 --require-onek1k），并纳入 TCGA_PAAD_clinicalMatrix.tsv。
+- 终检证据与报告见 results/audit_evidence/local_verify_20261226/。
+
+
+【2026-12-26 晚最终定稿补充说明】
+- 在 22 步全流程跑通后，进一步修复了 IVW 固定效应标准误被 TwoSampleMR::mr_ivw 乘性随机效应 SE
+  覆盖的问题（scripts/ivw_utils.R），更新 11_sensitivity_steiger.tsv 并重绘图 2 与正文表 3B。
+- 新增 STEP 22（22_tert_and_purity.R）与 STEP 23–25 独立出图步骤、STEP 26 补充表 Excel 生成，
+  形成当前 27 步（STEP 00/26–26/26）一键流程。results/audit_evidence/local_verify_20261226/
+  保留的是此前 22 步实跑的历史证据快照（其中旧 IVW 日志不代表当前结果），详见该目录 README.md。
+- 旧 *_fixed.R 包装脚本、17–20 号历史中间脚本、zz*.R、过时日志与根目录临时脚本已全部移至
+  archive/ 目录归档备查（未删除），打包脚本不会将 archive/ 纳入交付 ZIP。
+- 最终论文：中文 MANUSCRIPT_ZH.md（插图定稿 MANUSCRIPT_ZH_定稿插图版.docx；相对上一插图版的
+  红字留痕 MANUSCRIPT_ZH_定稿红字修订版.docx）；英文 MANUSCRIPT.md / MANUSCRIPT.docx。
+- 结论更新提醒：新增纯度偏相关显示，CLPTM1L 与免疫/基质评分的负相关在控制 ESTIMATE 肿瘤纯度后
+  全部不再通过 FDR（正文表 4C），因此最终稿不再使用“冷肿瘤/主动免疫排斥”解释，改归因于肿瘤纯度差异。
+
+
+【2026-12-26 晚终审意见收尾修订】
+- 修正 3.1 节其余 4 个 TERT 变异的 P 值区间表述（4.25 × 10⁻⁶ 至 1.39 × 10⁻⁵），并在 22_tert_cis_eqtls.tsv
+  新增 eQTLGen 官方 eqtlgen_fdr 列（0.00783–0.03561），脚本 22 已显式按 FDR < 0.05 过滤，补充表 S3 已同步更新。
+- 删除 2.4 节两处重复词与表 5A 粗斜体嵌套星号；摘要 coloc.susie PP.H4 上限改为 ≤ 0.151；2.7 节补引 S8；
+  表 3 注说明扩展集 Steiger 共 8 行（clumping = extended）对应 S6_Steiger（全表三剪枝集合计 20 行）。
+- Word 列表项统一渲染为项目符号（•）悬挂缩进。图 2A 横轴刻度 −6 至 6 完整覆盖 MR-Egger 95% CI（−3.89 至 2.90）；
+  图 3C 风险人数表补 0、500、1,000、1,500、2,000 天时间标签；图 4D 两个高亮标签不交叉排布并加深引线，图注说明背景灰点。
+- 若本地 MANUSCRIPT.docx 正被 Word/WPS/预览面板占用，构建器会自动将同步英文定稿写入
+  MANUSCRIPT_EN_插图版.docx 与 MANUSCRIPT_EN_定稿插图版.docx；交付 ZIP 内的 MANUSCRIPT.docx 始终写入最新英文定稿字节。
+
+【2026-12-26 投稿前修改清单 11 条落实】
+- 中文投稿定稿主文件：MANUSCRIPT_ZH_定稿投稿净版.docx（同步写入 MANUSCRIPT_ZH_定稿插图版.docx）；英文最新定稿：
+  MANUSCRIPT_EN_定稿插图版.docx（ZIP 内 MANUSCRIPT.docx 映射为同一最新字节）。
+- 全部 Unicode 上下标转为 Word 真上下标；删除表 3/4/5 空组标题（方案②）；删除图件制作说明段；表 1 注补 SE 口径；
+  CRediT 段末提示删除；基金与数据可用性按无资助/合理请求索取口径统一（2.1 节同步去“随代码仓库公开”冲突）。
+- 矢量图 PDF 除 results/figures/ 外，同步放置一份于 results/ 根目录（导出函数已支持自动复制）。
+- 逐项说明与投稿系统/cover letter 复制文本见《投稿前修改落实与填写参考.txt》。
+
+【2026-12-26 深夜 单文件 R 整合说明（当前最新代码结构，以此为准）】
+- 按作者指示“不需要 run_all，把所有的 R 整合成一个”：正式代码包不再包含 run_all.bat / run_all.sh，也不再包含
+  scripts/ 下分散的 .R 文件；全部 R 代码（全局配置、IVW 固定/DL 随机函数、23 段分析/出图/补充表代码）与 4 处 Python
+  辅助脚本调用全部整合进根目录唯一 R 脚本 PDAC_MR_pipeline.R。scripts/ 仅保留被主脚本按需调用的 Python 脚本。
+- 本机原 scripts/ 下 29 个 R 文件与 run_all.bat / run_all.sh 完整备份于 archive/pre_single_r_20261226/（不入 ZIP）。
+- 已验证：R 4.4.1 语法解析通过；从外部工作目录自动定位 PROJ 正确；实跑 23–26 步退出码 0，图 1–4（PNG/PDF/TIFF）、
+  41 工作表补充表与主表数值均与论文一致；每步独立固定随机种子，单独重跑与连跑输出字节一致。
+- 论文数据可用性中流程名称已同步改为 PDAC_MR_pipeline.R（中文投稿净版/插图版、英文两份干净 Word、两份 md 已更新；
+  红字留痕版追加红色说明段）。
+
+【2026-12-27 全文数值与源表逐项核对补充】
+- 补充表 Excel（Supplementary_Tables_S2-S14.xlsx）经第 26 步重建后共 42 个工作表：Index 1 个 + 数据表 41 个（S2=1，S3=2，S4=2，S5=3，S6=2，S7=9，S8=1，S9=1，S10=2，S11=3，S12=3，S13=6，S14=6）。
+- 本轮在 S14 中补入 S14_snp_Z_FinnGen（220 行，源 21_snp_level_FinnGen.tsv）与 S14_snp_Z_MVP（229 行，源 21_snp_level_MVP.tsv），使正文图 4D 与 3.9 节引用的 SNP 级 Z 值可直接在补充工作簿中复核；正文原写 S7“8 个工作表”更正为 9 个。
+- 同步修正正文与方法描述：PanGenEU 可匹配时纳入 Meta 合并（但 4 个核心基因仅 FG+MVP）、TERT 5 个弱工具中 4 个方向相反（rs2242652 均为正）、分环节的回文 SNP 规则、暴露 SE 的 N_snp=NrSamples、pos38−pos37 负值偏移与 FAM120A 6,545 个配对 cis-SNP 恒偏移、pQTL 发现集 279/16 与 Meta 277/13 分列、KLHL17 乳腺癌 β=0.223、rs401681 条件化 FG 最小 P=0.112、GTEx 宽窗口 PP.H4 最大 0.0712、SLC6A19 先导 GWAS P（MVP 2.58e-3 / FG 0.112）、MVP 密集集最大 |Z|=3.99（rs113883055）、多信号 PP.H4≤0.151、表 3B 注 P 下限与 R²_out 下限说明、图 4D 中 rs27071 与 rs451360 各自的 Z 值。
