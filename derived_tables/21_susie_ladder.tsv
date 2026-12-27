@@ -1,0 +1,17 @@
+model	L	n_cs	cs_sizes	has_rs31490
+fg_e	1	1	3	FALSE
+fg_g	1	1	19	TRUE
+mvp_e	1	1	3	FALSE
+mvp_g	1	0	""	
+fg_e	3	3	18,2,2	FALSE
+fg_g	3	1	21	TRUE
+mvp_e	3	3	3,15,2	FALSE
+mvp_g	3	0	""	
+fg_e	5	3	1,18,2	FALSE
+fg_g	5	1	21	TRUE
+mvp_e	5	4	1,1,1,3	FALSE
+mvp_g	5	0	""	
+fg_e	10	3	1,18,3	FALSE
+fg_g	10	1	21	TRUE
+mvp_e	10	6	1,1,1,1,4,15	FALSE
+mvp_g	10	0	""	

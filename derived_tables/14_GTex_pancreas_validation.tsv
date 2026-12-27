@@ -1,0 +1,4 @@
+gene	ensembl	tissue	n_gtex	in_ge_credible_set	n_snp	lead_snp	p_qtl	leafcutter_available
+CFDP1	ENSG00000153774	GTEx pancreas	208	no	0			no
+BCAR1	ENSG00000050820	GTEx pancreas	208	no	0			no
+CTRB2	ENSG00000168928	GTEx pancreas	208	no	0			no

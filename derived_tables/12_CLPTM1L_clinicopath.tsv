@@ -1,0 +1,5 @@
+variable	test	n	n_levels	p	mean_low_group	mean_high_group
+pathologic_stage	Kruskal-Wallis	177	8	0.354120464238574	11.2607050420168	11.092225
+neoplasm_histologic_grade	Kruskal-Wallis	178	5	0.26067569942263	11.2474875	11.77915
+pathologic_T	Kruskal-Wallis	178	6	0.415878683386563	11.2821654929577	12.5017
+pathologic_N	Kruskal-Wallis	177	4	0.178785724356206	11.2565325	11.2912

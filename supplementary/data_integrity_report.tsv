@@ -1,0 +1,14 @@
+file	local_bytes	expected_bytes	size_status	gzip_crc_eof_status	dataset
+finngen_R12_C3_PANCREAS_ADENO_DUCTAL_EXALLC.gz	802040381	802040381	MATCH	OK(2226215211 uncompressed bytes)	FinnGen R12 PDAC (1,130 cases / 378,749 controls)
+eqtlgen_cis_eqtls.txt.gz	322775879	322775879	MATCH	OK(1134455368 uncompressed bytes)	eQTLGen cis-eQTL FDR<0.05 subset (16,923 genes)
+eqtlgen_snp_af.txt.gz	240045342	240045342	MATCH	OK(626305796 uncompressed bytes)	eQTLGen AssessedAllele frequency file
+GCST90475570_MVP_pancreatic.h.tsv.gz	1090245048	1090245048	MATCH	OK(3659855971 uncompressed bytes)	MVP pancreatic cancer (1,880 / 448,753 EUR; GRCh38 harmonised)
+GCST90011858_PanGenEU_pancreatic.h.tsv.gz	21616851	21616851	MATCH	OK(51720483 uncompressed bytes)	PanGenEU discovery (1,317 / 1,616 EUR; GCST90011858)
+2019-12-11-cis-eQTLsFDR-ProbeLevel-CohortInfoRemoved-BonferroniAdded.txt.gz	3880187026	3880187026	MATCH	OK(13881310071 uncompressed bytes)	eQTLGen FULL all-P cis-eQTL (127,341,798 rows)
+TCGA_PAAD_HiSeqV2.gz	10065329	10065329	MATCH	OK(27242212 uncompressed bytes)	TCGA-PAAD HiSeqV2 expression (UCSC Xena; observed local bytes)
+TCGA_PAAD_clinicalMatrix.tsv	215446	215446	MATCH	NA(not gz)	TCGA-PAAD clinical matrix (UCSC Xena PAAD_clinicalMatrix)
+onek1k/QTD000606_B_intermediate.cc.tsv.gz	95208407	95208407	MATCH	OK(494512516 uncompressed bytes)	OneK1K B_intermediate credible-set-filtered summary stats
+onek1k/QTD000607_B_memory.cc.tsv.gz	114485743	114485743	MATCH	OK(598341190 uncompressed bytes)	OneK1K B_memory credible-set-filtered summary stats
+onek1k/QTD000609_CD14_Mono.cc.tsv.gz	87159439	87159439	MATCH	OK(452430391 uncompressed bytes)	OneK1K CD14_Mono credible-set-filtered summary stats
+onek1k/QTD000614_CD4_TEM.cc.tsv.gz	107551065	107551065	MATCH	OK(551156531 uncompressed bytes)	OneK1K CD4_TEM credible-set-filtered summary stats
+onek1k/QTD000625_Treg.cc.tsv.gz	86120121	86120121	MATCH	OK(432606456 uncompressed bytes)	OneK1K Treg credible-set-filtered summary stats
