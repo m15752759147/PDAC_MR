@@ -2,7 +2,7 @@
 
 Analysis code and derived result tables accompanying the manuscript:
 
-> *Whole-blood cis-eQTL Mendelian randomization and symmetric locus attribution at pancreatic cancer susceptibility loci* (revised manuscript, December 2026; revision code and derived tables in `revision_2026/`)
+> *Whole-blood cis-eQTL Mendelian randomization and symmetric locus attribution at pancreatic cancer candidate loci* (revised manuscript, December 2026; revision code and derived tables in `revision_2026/`)
 
 Earlier release `v1.0.2` archived the original analysis under the working title *Multi-cohort cis-eQTL Mendelian randomization and locus attribution prioritize candidate effector genes at pancreatic ductal adenocarcinoma susceptibility loci*. The original pipeline (`PDAC_MR_pipeline.R`), derived tables, 42-worksheet workbook and Zenodo archives remain unchanged.
 
@@ -34,14 +34,14 @@ Key features of the design:
 
 ## Revision update (December 2026)
 
-The revised manuscript (*Whole-blood cis-eQTL Mendelian randomization and symmetric locus attribution at pancreatic cancer susceptibility loci*) adds a set of robustness and locus-attribution analyses beyond the archived `v1.0.2` release. Everything for this revision is isolated in `revision_2026/` so that the original release can still be reproduced verbatim.
+The revised manuscript (*Whole-blood cis-eQTL Mendelian randomization and symmetric locus attribution at pancreatic cancer candidate loci*) adds a set of robustness and locus-attribution analyses beyond the archived `v1.0.2` release. Everything for this revision is isolated in `revision_2026/` so that the original release can still be reproduced verbatim.
 
 Key additions in the revision:
 
 - **Threshold and LD-clumping discipline**: full-cis instrument selection at primary (`P < 5e-8`) and exploratory (`P < 1e-5`) thresholds with pairwise `r2 < 0.01` LD clumping in 1000 Genomes EUR, MR-PRESSO, and Radial `Qj` outlier diagnostics.
 - **Power and SNP deduplication**: exact Brion non-centrality power / minimum-detectable-OR calculations and SNP-level deduplicated BH FDR (`meta_snp_level_dedup.tsv`).
 - **Pleiotropy and confounding**: direct instrument associations with 8 FinnGen confounders, two-step path-a tests, cis-multivariable MR with Sanderson conditional F statistics, and a variant-applicability audit against GWAS Catalog and functional literature.
-- **Symmetric conditional MR with bootstrap SEs**: COJO-style conditioning at 5p15.33 and 16q23.1 with 50,000-draw local-LD multivariate normal bootstrap standard errors (`revision_scripts/_05_conditional_bootstrap.R`), alongside delta-method P values.
+- **Symmetric conditional MR with bootstrap SEs**: COJO-style conditioning at 5p15.33 and 16q23.1 with 50,000-draw local-LD multivariate normal bootstrap standard errors (`revision_scripts/_05_conditional_bootstrap.R`), alongside delta-method P values. Conditioning is performed only where a reported PDAC GWAS anchor exists (2 anchors at 5p15.33, 1 at 16q23.1); the meta-prioritized FAM120A candidate region at 9q22.31 has no reported genome-wide significant PDAC GWAS anchor and is therefore not anchor-conditioned.
 - **Revised workbook**: `revision_2026/Supplemental_Tables.xlsx` (56 worksheets: Index + 55 data sheets, corresponding to Supplemental Tables S2-S19). The archived `supplementary/Supplementary_Tables_S2-S14.xlsx` (42 worksheets) belongs to release `v1.0.2` and is left unchanged.
 
 See `revision_2026/README.md` for run order, `PDAC_MR_ROOT` configuration, and TSV-to-worksheet mapping. No new Zenodo release is required to access these files; they are version-controlled on the `main` branch.

@@ -2,7 +2,7 @@
 
 This directory contains the additional scripts, derived result tables and the revised 56-worksheet supplementary workbook accompanying the revised manuscript:
 
-> **Whole-blood cis-eQTL Mendelian randomization and symmetric locus attribution at pancreatic cancer susceptibility loci**
+> **Whole-blood cis-eQTL Mendelian randomization and symmetric locus attribution at pancreatic cancer candidate loci**
 > Jianhua Mao, Cenxi Wu, Hongji Wang, Ruheng Zhang
 
 The original baseline pipeline (`PDAC_MR_pipeline.R`, release `v1.0.2`) and its 42-worksheet workbook (`supplementary/Supplementary_Tables_S2-S14.xlsx`) are unchanged. The scripts in `revision_2026/` implement the additional analyses requested during revision and are identical to the Supplemental Code archive submitted with the manuscript.
