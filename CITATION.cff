@@ -5,7 +5,18 @@ title: "Multi-cohort cis-eQTL Mendelian randomization and locus attribution prio
 version: 1.0.2
 date-released: "2026-12-27"
 doi: "10.5281/zenodo.25677655"
-# authors:
-#   - family-names: "FamilyName"
-#     given-names: "GivenName"
+authors:
+  - family-names: "Mao"
+    given-names: "Jianhua"
+    orcid: "https://orcid.org/0009-0000-3306-9264"
+    affiliation: "School of Medicine, Yuxi Vocational and Technical College"
+  - family-names: "Wu"
+    given-names: "Cenxi"
+    affiliation: "School of Medicine, Yuxi Vocational and Technical College"
+  - family-names: "Wang"
+    given-names: "Hongji"
+    affiliation: "Department of Oncology, Ward 1, Dali Prefecture People's Hospital (West Yunnan Central Hospital)"
+  - family-names: "Zhang"
+    given-names: "Ruheng"
+    affiliation: "Second Orthopedics Department, People's Hospital of Luxi"
 repository-code: "https://github.com/m15752759147/PDAC_MR"

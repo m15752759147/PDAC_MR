@@ -1,0 +1,114 @@
+locus_gene	group_key	variant_role	queried_rs	r2_with_lead	reported_trait	p_value	mapped_genes	accession_id	pubmed_id
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10761238	0.8439	Irritable bowel syndrome (MTAG)	5e-11	PHF2	GCST90860778	42221328
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10761238	0.8439	Irritable bowel syndrome (MTAG)	4e-10	PHF2	GCST90860777	42221328
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10761238	0.8439	Loneliness (standard GWA)	2e-08	PHF2	GCST90267288	37106081
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10821128	0.8999	Body mass index z-score	1e-12	FAM120AOS	GCST90502757	39885687
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10821129	0.8999	Neuroticism	9e-10	FAM120A	GCST006476	29942085
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10821130	0.8955	Depression	5e-13	FAM120A	GCST012355	33859377
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10821136	0.908	Educational attainment (years of education)	4e-08	FAM120A	GCST003676	27225129
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10821140	0.9667	Post-traumatic stress disorder (MTAG)	2e-09	FAM120A	GCST90095187	34865855
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10821140	0.9667	Post-traumatic stress disorder	1e-08	FAM120A	GCST90095185	34865855
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10821143	0.9625	sodium (maximum, inv-norm transformed)	3e-11	FAM120A	GCST90480702	39024449
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10821147	0.9667	Upper eyelid morphology	4e-06	FAM120A	GCST006107	29921221
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10821163	0.9789	Post-traumatic stress disorder	4e-13	PHF2	GCST90627735	38637617
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10821168	0.8327	Short sleep duration (<5 hours)	5e-09	PHF2	GCST90428611	37770476
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992729	0.8199	Irritable bowel syndrome (MTAG)	1e-10	FAM120AOS; Y_RNA	GCST90824080	42425734
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992729	0.8199	Insomnia (standard GWA)	2e-08	FAM120AOS; Y_RNA	GCST90267286	37106081
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992729	0.8199	Post-traumatic stress disorder (phenotype risk score)	1e-09	FAM120AOS; Y_RNA	GCST90103931	35181757
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992729	0.8199	Post-traumatic stress disorder (mental health questionnaire or predicted)	3e-12	FAM120AOS; Y_RNA	GCST90103929	35181757
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992729	0.8199	Multisite chronic pain	1e-09	FAM120AOS; Y_RNA	GCST008512	31194737
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992746	0.908	Platelet count	4e-11	FAM120A	GCST90002361	32888493
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992751	0.9076	Platelet count	3e-13	FAM120A	GCST90002357	32888493
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992756	0.9667	Insomnia	3e-14	FAM120A	GCST90131903	35835914
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992756	0.9667	Insomnia	3e-21	FAM120A	GCST90131901	35835914
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992756	0.9667	Intelligence (MTAG)	2e-10	FAM120A	GCST005316	29326435
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992779	0.9667	Post-traumatic stress disorder	3e-12	FAM120A	GCST90627736	38637617
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs10992779	0.9667	Post-traumatic stress disorder	1e-12	FAM120A	GCST90627735	38637617
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs12376738	0.9625	Generalized anxiety disorder (mental health questionnaire or predicted)	9e-09	FAM120A	GCST90103928	35181757
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs12376738	0.9625	Depressive symptoms	2e-08	FAM120A	GCST010647	32606422
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs12376738	0.9625	Depressive symptoms (MTAG)	2e-10	FAM120A	GCST010642	32606422
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs12376738	0.9625	Depression	2e-08	FAM120A	GCST006477	29942085
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs12379660	0.8199	Esophageal squamous cell carcinoma	9e-10	FAM120AOS; Y_RNA	GCST90271956	37673066
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs12379660	0.8199	Esophageal squamous cell carcinoma	5e-08	FAM120AOS; Y_RNA	GCST90271955	37673066
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs12379660	0.8199	Pain (pleiotropy)	2e-06	FAM120AOS; Y_RNA	GCST90104573	37844115
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs12379660	0.8199	Pain (pleiotropy)	2e-09	FAM120AOS; Y_RNA	GCST90104572	37844115
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs12379660	0.8199	Irritable bowel syndrome or schizophrenia (pleiotropy)	3e-08	FAM120AOS; Y_RNA	GCST90271327	36753304
+CLPTM1L	rs13170453 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs36115365	0.8691	Testicular cancer	2e-13	CLPTM1L; MIR4457	GCST90011805	32887889
+CLPTM1L	rs13170453 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs36115365	0.8691	Eosinophil count	2e-11	CLPTM1L; MIR4457	GCST90002298	32888493
+CLPTM1L	rs13170453 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs36115365	0.8691	Eosinophil count	2e-11	CLPTM1L; MIR4457	GCST007065	30595370
+CLPTM1L	rs13170453 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs37004	0.9116	Eosinophil count	8e-10	LINC01511	GCST90018953	34594039
+CLPTM1L	rs13170453 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs37004	0.9116	Prostate-specific antigen levels	9e-13	LINC01511	GCST004093	28139693
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs4744240	0.8999	Lifetime major depressive disorder (MTAG)	1e-09	FAM120A	GCST90449006	37985818
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs4744242	0.908	Irritable bowel syndrome (MTAG)	9e-13	FAM120A	GCST90277988	37085903
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs4744246	0.9295	Childhood body mass index	3e-22	FAM120A	GCST90301649	37280435
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs4744246	0.9295	"Non-response to survey questionnaires: ""I don't know"" item"	5e-13	FAM120A	GCST90266935	37386106
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs4744246	0.9295	Body size at age 10	2e-26	FAM120A	GCST010989	32376654
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs4744250	0.9667	Cognitive aspects of educational attainment	1e-09	FAM120A	GCST90011875	33414549
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs4744250	0.9667	Cognitive performance (MTAG)	4e-16	FAM120A	GCST006570	30038396
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs4744250	0.9667	Cognitive performance	9e-10	FAM120A	GCST006572	30038396
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs4744251	0.9667	Personality traits or cognitive traits (multivariate analysis)	8e-16	FAM120A	GCST90270074	37365406
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs4744251	0.9667	Verbal-numerical reasoning	2e-08	FAM120A	GCST90011298	32895543
+CFDP1	rs7201989 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs4888396	0.9149	Circulating CNTN1 levels	4e-11	CFDP1	GCST90859934	42097137
+CFDP1	rs7201989 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7189407	0.8794	Body shape phenotype PC2	8e-10	CFDP1	GCST90832990	38640244
+BCAR1	rs28595463 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7202844	0.9269	Type 1 diabetes	2e-20	CTRB1; CTRB2	GCST009875	30572963
+BCAR1	rs28595463 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7202877	0.946	CTRC/KIRREL2 protein level ratio	2e-96	CTRB1; CTRB2	GCST90314309	38412862
+BCAR1	rs28595463 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7202877	0.946	CPB1/KIRREL2 protein level ratio	8e-184	CTRB1; CTRB2	GCST90314210	38412862
+BCAR1	rs28595463 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7202877	0.946	CELA3A/KIRREL2 protein level ratio	5e-104	CTRB1; CTRB2	GCST90314013	38412862
+BCAR1	rs28595463 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7202877	0.946	Glycated hemoglobin levels	7e-10	CTRB1; CTRB2	GCST90019509	33462484
+BCAR1	rs28595463 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7202877	0.946	Type 2 diabetes	7e-08	CTRB1; CTRB2	GCST005047	22885922
+BCAR1	rs28595463 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7202877	0.946	Type 2 diabetes	4e-08	CTRB1; CTRB2	GCST005047	22885922
+BCAR1	rs28595463 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7202877	0.946	Type 2 diabetes	5e-10	CTRB1; CTRB2	GCST004894	28869590
+BCAR1	rs28595463 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7202877	0.946	Type 2 diabetes	4e-06	CTRB1; CTRB2	GCST004894	28869590
+BCAR1	rs28595463 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7202877	0.946	Type 1 diabetes	3e-15	CTRB1; CTRB2	GCST000392	19430480
+CFDP1	rs7201989 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs766522	0.9777	Cardiovascular disease	6e-10	CFDP1	GCST007072	30595370
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7869969	0.8999	Multisite chronic pain	1e-09	FAM120A	GCST012332	33830993
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7869969	0.8999	Neuroticism	1e-08	FAM120A	GCST010017	32231276
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7869969	0.8999	Neuroticism	4e-09	FAM120A	GCST007084	30595370
+FAM120A	rs564 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs7869969	0.8999	Childhood body mass index	2e-06	FAM120A	GCST003177	26604143
+BCAR1	rs28595463 proxy pool (r2>=0.8)	r2>=0.8 proxy of lead	rs8053595	0.9154	REG3G protein levels	1e-16	CTRB1; CTRB2	GCST90470450	39789286
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Lung cancer	8e-49	CLPTM1L	GCST90482691	42152146
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Bladder cancer	1e-09	CLPTM1L	GCST90296729	37210288
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	ICD10 C53: Malignant neoplasm of cervix uteri	2e-08	CLPTM1L	GCST90454202	40069456
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Prostate-specific antigen levels	7e-54	CLPTM1L	GCST90301330	37264206
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Non-melanoma skin cancer	7e-32	CLPTM1L	GCST90027058	34290314
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Melanoma	7e-16	CLPTM1L	GCST90027057	34290314
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Lung adenocarcinoma	3e-10	CLPTM1L	GCST008836	31326317
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Non-small cell lung cancer	8e-12	CLPTM1L	GCST008834	31326317
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Pancreatic cancer	9e-17	CLPTM1L	GCST005434	29422604
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Nasopharyngeal carcinoma	3e-14	CLPTM1L	GCST003578	27436580
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Pancreatic cancer	3e-08	CLPTM1L	GCST002991	26098869
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Basal cell carcinoma	9e-13	CLPTM1L	GCST002842	25855136
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Basal cell carcinoma	2e-12	CLPTM1L	GCST002331	24403052
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Bladder cancer	4e-11	CLPTM1L	GCST002240	24163127
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Basal cell carcinoma	4e-12	CLPTM1L	GCST000318	19151717
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Melanoma	3e-08	CLPTM1L	GCST001267	21983787
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Serum prostate-specific antigen levels	1e-10	CLPTM1L	GCST000919	21160077
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Bladder cancer	5e-07	CLPTM1L	GCST000842	20972438
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Pancreatic cancer	7e-07	CLPTM1L	GCST000574	20101243
+CLPTM1L (5p15.33)	rs401681 anchor	5p15.33 Region 1 GWAS anchor	rs401681	r2=0.279 with CLPTM1L rs13170453	Lung cancer	8e-09	CLPTM1L	GCST000257	18978787
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Leukocyte telomere length	8e-60	TERT	GCST90709782	38837026
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Lung cancer in ever smokers	7e-14	TERT	GCST90296665	37167549
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Lung cancer in never smokers	6e-07	TERT	GCST90296664	37167549
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Adenocarcinoma	5e-18	TERT	GCST90296661	37167549
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Lung cancer	7e-16	TERT	GCST90296660	37167549
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Prostate cancer (late onset)	8e-09	TERT	GCST90503489	38632662
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Prostate cancer	4e-09	TERT	GCST90503487	38632662
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Breast cancer	1e-07	TERT	GCST90296719	38741014
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Prostate cancer	8e-45	TERT	GCST90274714	37945903
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Prostate cancer	9e-49	TERT	GCST90274713	37945903
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Breast cancer	3e-08	TERT	GCST90018799	34594039
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Prostate cancer	3e-18	TERT	GCST011049	33398198
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Prostate cancer	9e-08	TERT	GCST011048	33398198
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Pancreatic cancer	7e-15	TERT	GCST005434	29422604
+CLPTM1L (5p15.33)	rs2736098 anchor	5p15.33 TERT-locus GWAS anchor	rs2736098	r2=0.053 with CLPTM1L rs13170453	Pancreatic cancer	1e-13	TERT	GCST002553	25086665
+16q23.1 (BCAR1/CFDP1)	rs72802365 anchor	16q23.1 CTRB2/CTRB1 GWAS anchor	rs72802365	r2=0.775 with BCAR1 rs28595463; r2=0.206 with CFDP1 rs7201989	Type 2 diabetes (PheCode 250.2)	5e-17	CTRB1; CTRB2	GCST90479885	39024449
+16q23.1 (BCAR1/CFDP1)	rs72802365 anchor	16q23.1 CTRB2/CTRB1 GWAS anchor	rs72802365	r2=0.775 with BCAR1 rs28595463; r2=0.206 with CFDP1 rs7201989	Diabetes mellitus (PheCode 250)	3e-17	CTRB1; CTRB2	GCST90479892	39024449
+16q23.1 (BCAR1/CFDP1)	rs72802365 anchor	16q23.1 CTRB2/CTRB1 GWAS anchor	rs72802365	r2=0.775 with BCAR1 rs28595463; r2=0.206 with CFDP1 rs7201989	Hemoglobin A1c (HbA1c, mean, inv-norm transformed)	1e-15	CTRB1; CTRB2	GCST90479501	39024449
+16q23.1 (BCAR1/CFDP1)	rs72802365 anchor	16q23.1 CTRB2/CTRB1 GWAS anchor	rs72802365	r2=0.775 with BCAR1 rs28595463; r2=0.206 with CFDP1 rs7201989	Hemoglobin A1c (HbA1c, maximum, inv-norm transformed)	1e-16	CTRB1; CTRB2	GCST90479500	39024449
+16q23.1 (BCAR1/CFDP1)	rs72802365 anchor	16q23.1 CTRB2/CTRB1 GWAS anchor	rs72802365	r2=0.775 with BCAR1 rs28595463; r2=0.206 with CFDP1 rs7201989	Type 2 diabetes	1e-26	CTRB1; CTRB2	GCST90693212	38685053
+16q23.1 (BCAR1/CFDP1)	rs72802365 anchor	16q23.1 CTRB2/CTRB1 GWAS anchor	rs72802365	r2=0.775 with BCAR1 rs28595463; r2=0.206 with CFDP1 rs7201989	Diabetes	7e-12	CTRB1; CTRB2	GCST90468124	39789286
+16q23.1 (BCAR1/CFDP1)	rs72802365 anchor	16q23.1 CTRB2/CTRB1 GWAS anchor	rs72802365	r2=0.775 with BCAR1 rs28595463; r2=0.206 with CFDP1 rs7201989	Type 2 diabetes	4e-73	CTRB1; CTRB2	GCST90492734	38374256
+16q23.1 (BCAR1/CFDP1)	rs72802365 anchor	16q23.1 CTRB2/CTRB1 GWAS anchor	rs72802365	r2=0.775 with BCAR1 rs28595463; r2=0.206 with CFDP1 rs7201989	Chymotrypsinogen B2 level in Chronic kidney disease with hypertension and no diabetes (5648_28)	2e-13	CTRB1; CTRB2	GCST90238010	35870639
+16q23.1 (BCAR1/CFDP1)	rs72802365 anchor	16q23.1 CTRB2/CTRB1 GWAS anchor	rs72802365	r2=0.775 with BCAR1 rs28595463; r2=0.206 with CFDP1 rs7201989	Type 2 diabetes	1e-15	CTRB1; CTRB2	GCST90018926	34594039
+16q23.1 (BCAR1/CFDP1)	rs72802365 anchor	16q23.1 CTRB2/CTRB1 GWAS anchor	rs72802365	r2=0.775 with BCAR1 rs28595463; r2=0.206 with CFDP1 rs7201989	Type 2 diabetes	1e-40	CTRB1; CTRB2	GCST010557	32541925
+16q23.1 (BCAR1/CFDP1)	rs72802365 anchor	16q23.1 CTRB2/CTRB1 GWAS anchor	rs72802365	r2=0.775 with BCAR1 rs28595463; r2=0.206 with CFDP1 rs7201989	Type 2 diabetes	4e-14	CTRB1; CTRB2	GCST007077	30595370

@@ -1,0 +1,68 @@
+queried_rs	p_value	beta	risk_frequency	reported_trait	efo_traits	efo_ids	mapped_genes	accession_id	pubmed_id	first_author	snp_effect_allele
+rs10761238	4.9999999999999995e-11	0.008071141 unit decrease	NR	Irritable bowel syndrome (MTAG)	irritable bowel syndrome	MONDO_0005052	PHF2	GCST90860778	42221328	Ye W	rs10761238-?
+rs10761238	4e-10	0.008335685 unit decrease	NR	Irritable bowel syndrome (MTAG)	irritable bowel syndrome	MONDO_0005052	PHF2	GCST90860777	42221328	Ye W	rs10761238-?
+rs10761238	2e-08	0.0059373 unit decrease	NR	Loneliness (standard GWA)	loneliness measurement	EFO_0007865	PHF2	GCST90267288	37106081	Schoeler T	rs10761238-T
+rs10821128	1e-12	0.041 unit decrease	0.6682	Body mass index z-score	body mass index	EFO_0004340	FAM120AOS	GCST90502757	39885687	Downie CG	rs10821128-T
+rs10821129	9e-10	6.123 z score decrease	NR	Neuroticism	neuroticism measurement	EFO_0007660	FAM120A	GCST006476	29942085	Nagel M	rs10821129-A
+rs10821130	5e-13	0.01711739 unit increase	0.3489	Depression	major depressive disorder	MONDO_0002009	FAM120A	GCST012355	33859377	Thorp JG	rs10821130-C
+rs10821136	4e-08	0.0129686855 unit increase	0.3398	Educational attainment (years of education)	self reported educational attainment	EFO_0004784	FAM120A	GCST003676	27225129	Okbay A	rs10821136-T
+rs10821140	2e-09	6.02 Z score decrease	0.35	Post-traumatic stress disorder (MTAG)	post-traumatic stress disorder	MONDO_0005146	FAM120A	GCST90095187	34865855	Maihofer AX	rs10821140-A
+rs10821140	1e-08	5.71 Z score decrease	0.35	Post-traumatic stress disorder	post-traumatic stress disorder	MONDO_0005146	FAM120A	GCST90095185	34865855	Maihofer AX	rs10821140-A
+rs10821143	3e-11	0.0177 unit decrease	0.7118	sodium (maximum, inv-norm transformed)	sodium measurement	EFO_0009282	FAM120A	GCST90480702	39024449	Verma A	rs10821143-G
+rs10821147	4e-06	0.01 unit increase	0.5	Upper eyelid morphology	eye morphology trait	OBA_VT0002092	FAM120A	GCST006107	29921221	Cha S	rs10821147-A
+rs10821163	4e-13	7.255 z score decrease	0.339	Post-traumatic stress disorder	post-traumatic stress disorder	MONDO_0005146	PHF2	GCST90627735	38637617	Nievergelt CM	rs10821163-C
+rs10821168	5e-09	-	NR	Short sleep duration (<5 hours)	sleep duration trait	OBA_2040171	PHF2	GCST90428611	37770476	Austin-Zimmerman I	rs10821168-?
+rs10992729	1e-10	-	0.66	Irritable bowel syndrome (MTAG)	irritable bowel syndrome	MONDO_0005052	FAM120AOS; Y_RNA	GCST90824080	42425734	Di Lorenzo B	rs10992729-C
+rs10992729	2e-08	0.011294 unit decrease	NR	Insomnia (standard GWA)	insomnia	MONDO_0013600	FAM120AOS; Y_RNA	GCST90267286	37106081	Schoeler T	rs10992729-T
+rs10992729	1e-09	0.0130529115 unit decrease	NR	Post-traumatic stress disorder (phenotype risk score)	post-traumatic stress disorder	MONDO_0005146	FAM120AOS; Y_RNA	GCST90103931	35181757	Wendt FR	rs10992729-T
+rs10992729	3e-12	0.014950834 unit decrease	NR	Post-traumatic stress disorder (mental health questionnaire or predicted)	post-traumatic stress disorder	MONDO_0005146	FAM120AOS; Y_RNA	GCST90103929	35181757	Wendt FR	rs10992729-T
+rs10992729	1e-09	0.0158 unit increase	0.3344	Multisite chronic pain	multisite chronic pain	EFO_0010100	FAM120AOS; Y_RNA	GCST008512	31194737	Johnston KJA	rs10992729-C
+rs10992746	4e-11	-	0.35719	Platelet count	platelet count	EFO_0004309	FAM120A	GCST90002361	32888493	Chen MH	rs10992746-C
+rs10992751	3.0000000000000003e-13	0.014111 SD unit decrease	0.332703	Platelet count	platelet count	EFO_0004309	FAM120A	GCST90002357	32888493	Chen MH	rs10992751-T
+rs10992756	3e-14	0.01 unit increase	NR	Insomnia	insomnia	MONDO_0013600	FAM120A	GCST90131903	35835914	Watanabe K	rs10992756-T
+rs10992756	2.9999999999999995e-21	0.009 unit increase	NR	Insomnia	insomnia	MONDO_0013600	FAM120A	GCST90131901	35835914	Watanabe K	rs10992756-T
+rs10992756	2e-10	0.019726846 unit decrease	NR	Intelligence (MTAG)	intelligence	EFO_0004337	FAM120A	GCST005316	29326435	Hill WD	rs10992756-T
+rs10992779	3e-12	6.982 z score increase	0.647	Post-traumatic stress disorder	post-traumatic stress disorder	MONDO_0005146	FAM120A	GCST90627736	38637617	Nievergelt CM	rs10992779-A
+rs10992779	1e-12	7.131 z score increase	0.661	Post-traumatic stress disorder	post-traumatic stress disorder	MONDO_0005146	FAM120A	GCST90627735	38637617	Nievergelt CM	rs10992779-A
+rs12376738	9.000000000000001e-09	0.012220324 unit increase	NR	Generalized anxiety disorder (mental health questionnaire or predicted)	generalized anxiety disorder	MONDO_0001942	FAM120A	GCST90103928	35181757	Wendt FR	rs12376738-T
+rs12376738	2e-08	-	NR	Depressive symptoms	depressive symptom measurement	EFO_0007006	FAM120A	GCST010647	32606422	Wu Y	rs12376738-?
+rs12376738	2e-10	-	NR	Depressive symptoms (MTAG)	depressive symptom measurement	EFO_0007006	FAM120A	GCST010642	32606422	Wu Y	rs12376738-?
+rs12376738	2e-08	5.651 z score increase	NR	Depression	major depressive disorder	MONDO_0002009	FAM120A	GCST006477	29942085	Nagel M	rs12376738-T
+rs12379660	9e-10	-	NR	Esophageal squamous cell carcinoma	esophageal squamous cell carcinoma	MONDO_0005580	FAM120AOS; Y_RNA	GCST90271956	37673066	Chen WC	rs12379660-A
+rs12379660	5e-08	-	0.207	Esophageal squamous cell carcinoma	esophageal squamous cell carcinoma	MONDO_0005580	FAM120AOS; Y_RNA	GCST90271955	37673066	Chen WC	rs12379660-A
+rs12379660	2e-06	-	NR	Pain (pleiotropy)	Pain	HP_0012531	FAM120AOS; Y_RNA	GCST90104573	37844115	Mocci E	rs12379660-?
+rs12379660	2e-09	0.015 unit increase	NR	Pain (pleiotropy)	Pain	HP_0012531	FAM120AOS; Y_RNA	GCST90104572	37844115	Mocci E	rs12379660-?
+rs12379660	3.0000000000000004e-08	-	NR	Irritable bowel syndrome or schizophrenia (pleiotropy)	schizophrenia; irritable bowel syndrome	MONDO_0005090; MONDO_0005052	FAM120AOS; Y_RNA	GCST90271327	36753304	Gong W	rs12379660-?
+rs36115365	2e-13	-	NR	Testicular cancer	testicular cancer	MONDO_0005447	CLPTM1L; MIR4457	GCST90011805	32887889	Rashkin SR	rs36115365-G
+rs36115365	2e-11	0.016468 SD unit increase	0.205518	Eosinophil count	eosinophil count	EFO_0004842	CLPTM1L; MIR4457	GCST90002298	32888493	Chen MH	rs36115365-C
+rs36115365	2e-11	-	NR	Eosinophil count	eosinophil count	EFO_0004842	CLPTM1L; MIR4457	GCST007065	30595370	Kichaev G	rs36115365-?
+rs37004	8e-10	0.0123 unit increase	NR	Eosinophil count	eosinophil count	EFO_0004842	LINC01511	GCST90018953	34594039	Sakaue S	rs37004-T
+rs37004	9e-13	0.0604747 unit increase	0.79	Prostate-specific antigen levels	prostate specific antigen amount	OBA_2050200	LINC01511	GCST004093	28139693	Hoffmann TJ	rs37004-C
+rs4744240	1e-09	0.032428857 unit decrease	NR	Lifetime major depressive disorder (MTAG)	major depressive disorder	MONDO_0002009	FAM120A	GCST90449006	37985818	Dahl A	rs4744240-?
+rs4744242	9e-13	0.011 unit decrease	NR	Irritable bowel syndrome (MTAG)	irritable bowel syndrome	MONDO_0005052	FAM120A	GCST90277988	37085903	Alemany S	rs4744242-T
+rs4744246	3e-22	0.0213643 unit decrease	NR	Childhood body mass index	body mass index	EFO_0004340	FAM120A	GCST90301649	37280435	Hawkes G	rs4744246-A
+rs4744246	5e-13	-	NR	"Non-response to survey questionnaires: ""I don't know"" item"	health study participation	EFO_0010130	FAM120A	GCST90266935	37386106	Mignogna G	rs4744246-?
+rs4744246	2e-26	0.0157627 unit decrease	0.656346	Body size at age 10	comparative body size at age 10, self-reported	EFO_0009819	FAM120A	GCST010989	32376654	Richardson TG	rs4744246-A
+rs4744250	1e-09	0.039716274 unit decrease	0.362823	Cognitive aspects of educational attainment	self reported educational attainment; cognitive function measurement	EFO_0004784; EFO_0008354	FAM120A	GCST90011875	33414549	Demange PA	rs4744250-G
+rs4744250	4e-16	0.0196 unit increase	0.3446	Cognitive performance (MTAG)	cognitive function measurement	EFO_0008354	FAM120A	GCST006570	30038396	Lee JJ	rs4744250-A
+rs4744250	9e-10	0.0183 unit increase	0.3446	Cognitive performance	cognitive function measurement	EFO_0008354	FAM120A	GCST006572	30038396	Lee JJ	rs4744250-A
+rs4744251	8e-16	-	NR	Personality traits or cognitive traits (multivariate analysis)	neuroticism measurement; cognitive function measurement	EFO_0007660; EFO_0008354	FAM120A	GCST90270074	37365406	Hindley G	rs4744251-?
+rs4744251	2e-08	-	NR	Verbal-numerical reasoning	verbal-numerical reasoning measurement	EFO_0008394	FAM120A	GCST90011298	32895543	de la Fuente J	rs4744251-?
+rs4888396	4e-11	0.037042 unit increase	NR	Circulating CNTN1 levels	amount of contactin-1 (human) in blood	OBA_2052226	CFDP1	GCST90859934	42097137	Koprulu M	rs4888396-?
+rs7189407	8e-10	0.0163448 unit decrease	0.22671	Body shape phenotype PC2	body shape measurement	EFO_0801227	CFDP1	GCST90832990	38640244	Peruchet-Noray L	rs7189407-G
+rs7202844	2e-20	-	0.087	Type 1 diabetes	type 2 diabetes mellitus	MONDO_0005148	CTRB1; CTRB2	GCST009875	30572963	Marquez A	rs7202844-G
+rs7202877	2e-96	0.251188 decrease	NR	CTRC/KIRREL2 protein level ratio	CTRC/KIRREL2 protein amount ratio in blood	OBA_2054616	CTRB1; CTRB2	GCST90314309	38412862	Suhre K	rs7202877-?
+rs7202877	7.999999999999999e-184	0.340348 decrease	NR	CPB1/KIRREL2 protein level ratio	CPB1/KIRREL2 protein amount ratio in blood	OBA_2054589	CTRB1; CTRB2	GCST90314210	38412862	Suhre K	rs7202877-?
+rs7202877	5e-104	0.259555 decrease	NR	CELA3A/KIRREL2 protein level ratio	CELA3A/KIRREL2 protein amount ratio in blood	OBA_2054257	CTRB1; CTRB2	GCST90314013	38412862	Suhre K	rs7202877-?
+rs7202877	7.000000000000001e-10	0.0256 unit decrease	NR	Glycated hemoglobin levels	HbA1c measurement	EFO_0004541	CTRB1; CTRB2	GCST90019509	33462484	Sinnott-Armstrong N	rs7202877-G
+rs7202877	7e-08	-	NR	Type 2 diabetes	type 2 diabetes mellitus	MONDO_0005148	CTRB1; CTRB2	GCST005047	22885922	Morris AP	rs7202877-T
+rs7202877	4e-08	-	0.890915967077822	Type 2 diabetes	type 2 diabetes mellitus	MONDO_0005148	CTRB1; CTRB2	GCST005047	22885922	Morris AP	rs7202877-T
+rs7202877	5e-10	0.1064 unit decrease	0.1034	Type 2 diabetes	type 2 diabetes mellitus	MONDO_0005148	CTRB1; CTRB2	GCST004894	28869590	Zhao W	rs7202877-G
+rs7202877	4e-06	0.055 unit decrease	0.1034	Type 2 diabetes	type 2 diabetes mellitus	MONDO_0005148	CTRB1; CTRB2	GCST004894	28869590	Zhao W	rs7202877-G
+rs7202877	3.0000000000000002e-15	-	0.10	Type 1 diabetes	type 1 diabetes mellitus	MONDO_0005147	CTRB1; CTRB2	GCST000392	19430480	Barrett JC	rs7202877-G
+rs766522	6e-10	-	NR	Cardiovascular disease	cardiovascular disorder	MONDO_0004995	CFDP1	GCST007072	30595370	Kichaev G	rs766522-?
+rs7869969	1e-09	-	NR	Multisite chronic pain	multisite chronic pain	EFO_0010100	FAM120A	GCST012332	33830993	Johnston KJA	rs7869969-?
+rs7869969	1e-08	0.01087 unit decrease	0.3321	Neuroticism	neurotic disorder	MONDO_0005379	FAM120A	GCST010017	32231276	Cai N	rs7869969-G
+rs7869969	4e-09	-	NR	Neuroticism	neuroticism measurement	EFO_0007660	FAM120A	GCST007084	30595370	Kichaev G	rs7869969-?
+rs7869969	2e-06	0.036 unit increase	0.33	Childhood body mass index	body mass index	EFO_0004340	FAM120A	GCST003177	26604143	Felix JF	rs7869969-G
+rs8053595	1e-16	0.08368436 unit increase	0.0934479	REG3G protein levels	amount of regenerating islet-derived protein 3-gamma (human) in blood serum	OBA_2043233	CTRB1; CTRB2	GCST90470450	39789286	Loya H	rs8053595-T

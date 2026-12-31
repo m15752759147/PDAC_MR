@@ -1,0 +1,9 @@
+gene	clumping	n_before	n_clumped_exposure_only	max_pairwise_r2
+CLPTM1L	strict_gwas	75	2	0.00478132316981982
+CLPTM1L	exploratory_relaxed	167	5	0.00799315704150841
+BCAR1	strict_gwas	17	1	0
+BCAR1	exploratory_relaxed	40	4	0.00309082131681474
+CFDP1	strict_gwas	1057	10	0.00944885230420471
+CFDP1	exploratory_relaxed	1305	16	0.00944885230420471
+FAM120A	strict_gwas	338	3	0.00987946419250707
+FAM120A	exploratory_relaxed	397	4	0.00987946419250707

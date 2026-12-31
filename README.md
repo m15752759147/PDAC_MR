@@ -1,8 +1,10 @@
-# PDAC_MR: Multi-cohort cis-eQTL Mendelian randomization and locus attribution
+# PDAC_MR: Whole-blood cis-eQTL Mendelian randomization and symmetric locus attribution
 
 Analysis code and derived result tables accompanying the manuscript:
 
-> *Multi-cohort cis-eQTL Mendelian randomization and locus attribution prioritize candidate effector genes at pancreatic ductal adenocarcinoma susceptibility loci*
+> *Whole-blood cis-eQTL Mendelian randomization and symmetric locus attribution at pancreatic cancer susceptibility loci* (revised manuscript, December 2026; revision code and derived tables in `revision_2026/`)
+
+Earlier release `v1.0.2` archived the original analysis under the working title *Multi-cohort cis-eQTL Mendelian randomization and locus attribution prioritize candidate effector genes at pancreatic ductal adenocarcinoma susceptibility loci*. The original pipeline (`PDAC_MR_pipeline.R`), derived tables, 42-worksheet workbook and Zenodo archives remain unchanged.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25677655.svg)](https://doi.org/10.5281/zenodo.25677655)
 
@@ -28,6 +30,21 @@ Key features of the design:
 | `derived_tables/` | All 41 source TSV files corresponding to the 41 data worksheets in the supplementary Excel workbook |
 | `supplementary/` | 42-worksheet Excel workbook (`Supplementary_Tables_S2-S14.xlsx`), STROBE-MR checklist (S1), and `data_integrity_report.tsv` |
 | `figures/` | Main Figures 1-4 in PNG and vector PDF formats |
+| `revision_2026/` | **December 2026 revision update**: 7 revision R scripts, derived result TSVs, revised 56-worksheet workbook (`Supplemental_Tables.xlsx`), and dedicated README |
+
+## Revision update (December 2026)
+
+The revised manuscript (*Whole-blood cis-eQTL Mendelian randomization and symmetric locus attribution at pancreatic cancer susceptibility loci*) adds a set of robustness and locus-attribution analyses beyond the archived `v1.0.2` release. Everything for this revision is isolated in `revision_2026/` so that the original release can still be reproduced verbatim.
+
+Key additions in the revision:
+
+- **Threshold and LD-clumping discipline**: full-cis instrument selection at primary (`P < 5e-8`) and exploratory (`P < 1e-5`) thresholds with pairwise `r2 < 0.01` LD clumping in 1000 Genomes EUR, MR-PRESSO, and Radial `Qj` outlier diagnostics.
+- **Power and SNP deduplication**: exact Brion non-centrality power / minimum-detectable-OR calculations and SNP-level deduplicated BH FDR (`meta_snp_level_dedup.tsv`).
+- **Pleiotropy and confounding**: direct instrument associations with 8 FinnGen confounders, two-step path-a tests, cis-multivariable MR with Sanderson conditional F statistics, and a variant-applicability audit against GWAS Catalog and functional literature.
+- **Symmetric conditional MR with bootstrap SEs**: COJO-style conditioning at 5p15.33 and 16q23.1 with 50,000-draw local-LD multivariate normal bootstrap standard errors (`revision_scripts/_05_conditional_bootstrap.R`), alongside delta-method P values.
+- **Revised workbook**: `revision_2026/Supplemental_Tables.xlsx` (56 worksheets: Index + 55 data sheets, corresponding to Supplemental Tables S2-S19). The archived `supplementary/Supplementary_Tables_S2-S14.xlsx` (42 worksheets) belongs to release `v1.0.2` and is left unchanged.
+
+See `revision_2026/README.md` for run order, `PDAC_MR_ROOT` configuration, and TSV-to-worksheet mapping. No new Zenodo release is required to access these files; they are version-controlled on the `main` branch.
 
 ## Software requirements
 
@@ -124,6 +141,8 @@ Environment variables:
 
 ### Reproducing the key manuscript results without raw downloads
 
+> **Note for the December 2026 revision**: the mapping table below refers to the archived `v1.0.2` release and its 42-worksheet workbook. For the revised manuscript, use `revision_2026/Supplemental_Tables.xlsx` (56 worksheets) and the TSV files in `revision_2026/derived_tables/`.
+
 All main-text numerical assertions and supplementary tables can be inspected directly from `supplementary/Supplementary_Tables_S2-S14.xlsx` (42 worksheets: Index + 41 data sheets) or `derived_tables/`:
 
 | Manuscript item | Source TSV(s) in `derived_tables/` | Excel worksheet(s) |
@@ -144,4 +163,10 @@ Supplementary workbook row counts of note: `S5_coloc_prior_sens` = 260 rows (65 
 
 If you use this code or derived tables, please cite the accompanying paper and this archived repository (Zenodo DOI: [`10.5281/zenodo.25677655`](https://doi.org/10.5281/zenodo.25677655)).
 
-Corresponding author: [Corresponding Author Name], [Affiliation], [Email].
+Authors: Jianhua Mao¹, Cenxi Wu¹, Hongji Wang², Ruheng Zhang³
+
+1. School of Medicine, Yuxi Vocational and Technical College, Yuxi, Yunnan, China
+2. Department of Oncology, Ward 1, Dali Prefecture People's Hospital (West Yunnan Central Hospital), Dali, Yunnan, China
+3. Second Orthopedics Department, People's Hospital of Luxi, Luxi, Yunnan, China
+
+**Corresponding author**: Jianhua Mao, School of Medicine, Yuxi Vocational and Technical College, Yuxi, Yunnan, China. Email: [mrjianhuamao@163.com](mailto:mrjianhuamao@163.com). ORCID: [0009-0000-3306-9264](https://orcid.org/0009-0000-3306-9264).
