@@ -13,7 +13,7 @@ The original baseline pipeline (`PDAC_MR_pipeline.R`, release `v1.0.2`) and its 
 |---|---|
 | `revision_scripts/` | 7 R scripts (portable; read the repository root from the `PDAC_MR_ROOT` environment variable) |
 | `derived_tables/` | Source TSV files for the revision worksheets listed below |
-| `Supplemental_Tables.xlsx` | Revised workbook with 56 worksheets (Index + 55 data sheets covering Supplemental Tables S2-S19); supplements, and does not replace, the archived 42-worksheet workbook |
+| `Supplemental_Tables.xlsx` | Revised workbook with 56 worksheets (Index + 55 data sheets covering Supplemental Tables S2-S19); supplements, and does not replace, the archived 42-worksheet workbook. Index metadata is updated for *Cancer Investigation* and the current manuscript title; `S4_eqtl_meta` additionally carries an appended column `q_MVP` (column AH) giving single-cohort MVP BH FDR by `p.adjust(p_MVP, "BH")` across the 13,809 non-missing `p_MVP` values (same convention as `q_fg`; two leads pass FDR < 0.05: BCAR1 q = 2.47 × 10⁻⁷ and CFDP1 q = 0.0242). All pre-existing values in S4 and other baseline worksheets are unchanged. |
 
 ## Running the revision scripts
 
