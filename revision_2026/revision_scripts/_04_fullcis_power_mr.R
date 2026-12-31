@@ -394,11 +394,14 @@ compute_power_entry <- function(b_exp, se_exp, se_out, alpha, method) {
     v <- var_base + by^2 * var_b2_coef
     power_from_ncp(by^2 / v, alpha)
   }
-  md_log_or <- uniroot(function(lb) {
-    v <- var_base + lb^2 * var_b2_coef
-    power_from_ncp(lb^2 / v, alpha) - 0.80
-  }, interval = c(1e-5, log(100)))$root
-  list(md_or = exp(md_log_or), powers = sapply(or_grid, pfun))
+  grid <- exp(seq(log(1.0001), log(1000), length.out = 8000))
+  pv <- sapply(grid, pfun)
+  idx80 <- which(pv >= 0.80)
+  md_or <- if (length(idx80) == 0) Inf else {
+    i1 <- min(idx80)
+    if (i1 == 1) grid[1] else exp(uniroot(function(lb) pfun(exp(lb)) - 0.80, interval = c(log(grid[i1 - 1]), log(grid[i1])))$root)
+  }
+  list(md_or = md_or, powers = sapply(or_grid, pfun))
 }
 
 m07 <- fread(file.path(root, "results/tables/07_eqtl_meta.tsv"))
